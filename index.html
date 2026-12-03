@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10251d">
+  <meta name="description" content="HFOP FCI Weighment Register and Vehicle Dispatch Records">
+  <title>HFOP FCI | Weighment & Dispatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">H</span><span><b>HFOP <i>FCI</i></b><small>WEIGHMENT & DISPATCH</small></span></a>
+    <div class="top-actions"><span class="live"><i></i> LIVE REGISTER</span><button id="adminOpen" class="admin-link">Admin Login <span>↗</span></button></div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span></span> DIGITAL GODOWN OPERATIONS</div>
+        <h1>Weighment <em>&</em><br>Dispatch Register</h1>
+        <p>गाड़ी की एंट्री से लेकर वजन और डिस्पैच तक — सभी जानकारी एक ही जगह दर्ज करें।</p>
+        <div class="hero-meta"><span>✦ 14-Column Register</span><span>✦ Auto Net Weight</span><span>✦ Secure Admin Records</span></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="scale-card"><div class="scale-icon">⚖</div><div class="scale-number">14</div><div class="scale-label">REGISTER FIELDS</div><div class="scale-line"></div><div class="scale-foot"><span>HFOP FCI</span><span>EST. 2026</span></div></div><div class="art-chip chip-top">● WEIGHMENT</div><div class="art-chip chip-bottom">TRUCK IN / OUT</div></div>
+    </section>
+    <section class="stats">
+      <div><span class="stat-icon">01</span><span><b>Vehicle Details</b><small>गाड़ी और चालान जानकारी</small></span></div>
+      <div><span class="stat-icon">02</span><span><b>Weight Calculation</b><small>Gross − Tare = Net</small></span></div>
+      <div><span class="stat-icon">03</span><span><b>Digital Register</b><small>Admin के पास सुरक्षित रिकॉर्ड</small></span></div>
+    </section>
+    <section class="form-section">
+      <div class="section-heading"><div><div class="eyebrow">NEW ENTRY</div><h2>Weighment Entry</h2><p>नीचे रजिस्टर के अनुसार जानकारी भरें। जिन फ़ील्ड पर * है वे जरूरी हैं।</p></div><div class="form-badge">REGISTER <b>013</b></div></div>
+      <form id="entryForm" class="entry-card">
+        <div class="form-grid">
+          <label><span>Challan No. / Gate Pass No. *</span><input name="challan" maxlength="50" required placeholder="उदा. GP-2026-001"></label>
+          <label><span>Date *</span><input name="date" type="date" required></label>
+          <label><span>Centre / Godown *</span><input name="godown" maxlength="100" required placeholder="Godown / Centre name"></label>
+          <label><span>Name of Arhtia / Other</span><input name="arhtia" maxlength="120" placeholder="आढ़तिया / पार्टी का नाम"></label>
+          <label><span>Vehicle No. *</span><input name="vehicle" maxlength="20" required placeholder="HRxxAxxxx" autocapitalize="characters"></label>
+          <label><span>No. of Bags *</span><input name="bags" type="number" min="1" max="100000" step="1" required placeholder="उदा. 500"></label>
+          <label><span>Gross Weight (KG) *</span><input name="gross" type="number" min="0" max="1000000" step="0.001" required placeholder="गाड़ी सहित कुल वजन"></label>
+          <label><span>Tare Weight (KG) *</span><input name="tare" type="number" min="0" max="1000000" step="0.001" required placeholder="खाली गाड़ी का वजन"></label>
+          <label class="net-field"><span>Net Wt. with Bardana (KG)</span><input id="netWeight" readonly placeholder="Gross − Tare अपने आप"></label>
+          <label><span>Type of Gunny *</span><select name="gunny" required><option value="">चुनें</option><option>Jute</option><option>Plastic / HDPE / PP</option><option>Mixed</option><option>Other</option></select></label>
+          <label><span>Covered / Open *</span><select name="cover" required><option value="">चुनें</option><option>Covered</option><option>Open</option></select></label>
+          <label><span>Moisture %</span><input name="moisture" type="number" min="0" max="100" step="0.01" placeholder="उदा. 12.5"></label>
+          <label class="remarks"><span>Remarks</span><textarea name="remarks" rows="3" maxlength="500" placeholder="कोई विशेष टिप्पणी..."></textarea></label>
+        </div>
+        <div class="calculation"><span class="calc-icon">∑</span><div><small>AUTOMATIC NET WEIGHT</small><b id="netSummary">Gross weight और Tare weight भरें</b></div><span class="calc-note">KG</span></div>
+        <div class="form-bottom"><p>कृपया सबमिट करने से पहले वाहन नंबर और वजन जाँच लें।</p><button class="submit-btn" type="submit"><span>रिकॉर्ड सबमिट करें</span><b>→</b></button></div>
+        <div id="formMessage" class="message" role="status"></div>
+      </form>
+    </section>
+    <footer><span>© 2026 HFOP FCI · Independent Godown Record System</span><span>Public Entry <b>•</b> Admin Protected</span></footer>
+  </main>
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" data-close="1"></div>
+    <section class="modal-card">
+      <button class="modal-x" id="adminClose" aria-label="Close">×</button>
+      <div class="modal-symbol">⌘</div><div class="eyebrow">RESTRICTED ACCESS</div><h2 id="adminTitle">Admin Portal</h2><p>केवल अधिकृत Admin के लिए।</p>
+      <form id="loginForm"><label>Admin Username<input name="username" autocomplete="username" required placeholder="Username"></label><label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Password"></label><button class="submit-btn full" type="submit">Secure Login <b>→</b></button></form>
+      <div id="loginMessage" class="message"></div><small class="security-note">Login Firebase Authentication से verify होगा।</small>
+    </section>
+  </div>
+  <section id="adminPanel" class="admin-panel hidden">
+    <header class="admin-head"><div><div class="eyebrow">HFOP FCI · PRIVATE</div><h2>Admin Dashboard</h2></div><button id="logoutBtn" class="admin-link">Logout ↗</button></header>
+    <div class="admin-stats"><div><small>TOTAL RECORDS</small><b id="totalCount">0</b></div><div><small>TODAY'S ENTRIES</small><b id="todayCount">0</b></div></div>
+    <div class="admin-toolbar"><input id="searchRecords" placeholder="Search vehicle / challan / godown..."><button id="exportBtn" class="submit-btn">Export CSV ↓</button><button id="printBtn" class="admin-link">Print Register</button></div>
+    <div class="table-wrap"><table id="recordsTable"><thead><tr><th>Sr.</th><th>Challan / Gate Pass</th><th>Date</th><th>Centre / Godown</th><th>Arhtia / Other</th><th>Vehicle No.</th><th>Bags</th><th>Gross KG</th><th>Tare KG</th><th>Net KG</th><th>Gunny</th><th>Covered / Open</th><th>Moisture %</th><th>Remarks</th></tr></thead><tbody id="recordsBody"><tr><td colspan="14">Login करके रिकॉर्ड देखें</td></tr></tbody></table></div>
+  </section>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="assets/app.js"></script>
+</body></html>
