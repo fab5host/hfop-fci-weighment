@@ -1,78 +1,209 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#10251d">
-  <meta name="description" content="HFOP FCI Weighment Register and Vehicle Dispatch Records">
-  <title>HFOP FCI | Weighment & Dispatch</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HFOP FCI | Smart Godown Management</title>
+<meta name="theme-color" content="#092b22">
+<style>
+:root{--bg:#071b16;--panel:#0d2a22;--panel2:#12372c;--line:#285344;--gold:#e2bd67;--text:#f4f6ef;--muted:#a8c0b4;--green:#42c58a;--red:#ff7777;--blue:#79bfff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#153c2f 0,#071b16 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#071b16ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 1250px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900}.brand b{letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:11px}
+.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:#e4a64d}.dot.ok{background:var(--green)}
+main{max-width:1250px;margin:22px auto;padding:0 16px 50px}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:20px 0}.hero h1{font-size:clamp(23px,4vw,34px);margin:0}.hero p{color:var(--muted);margin:7px 0 0}
+nav{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);background:#0d2a22;color:var(--muted);padding:10px 14px;border-radius:11px;cursor:pointer}.tab.active{background:var(--gold);color:#1a2119;border-color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.card{background:linear-gradient(145deg,#103328,#0b251e);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 10px 30px #0002}.stat small{color:var(--muted)}.stat strong{display:block;font-size:29px;margin-top:8px}.gold{color:var(--gold)}.green{color:var(--green)}.red{color:var(--red)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.card h2{font-size:18px;margin:0 0 14px}.card p.hint{font-size:12px;color:var(--muted);margin:-6px 0 14px}
+label{display:block;font-size:13px;color:#c4d7ce;margin:12px 0 6px}input,select{width:100%;background:#061a14;border:1px solid #315b4b;border-radius:10px;color:var(--text);padding:12px;font-size:15px;outline:none}input:focus,select:focus{border-color:var(--gold)}button{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;background:var(--gold);color:#1a2119}button.secondary{background:#1b4638;color:var(--text);border:1px solid #376b56}button.danger{background:#542c2c;color:#ffdada;border:1px solid #884848}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.full{width:100%}
+.notice{padding:12px;border-radius:11px;background:#172f27;border:1px solid #3b5c4c;color:#d5e6dc;font-size:13px;margin:12px 0}.notice.warn{border-color:#876a34;background:#342b18;color:#f6dfaa}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:680px;background:#0a211a}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #234638;font-size:13px}th{color:var(--gold);background:#123328;position:sticky;top:0}td{color:#e7eee9}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:11px;font-weight:800}.pill.in{background:#164d37;color:#8cf0ba}.pill.out{background:#183d5d;color:#9bd2ff}.pill.pending{background:#58451e;color:#ffe19a}.hidden{display:none!important}.bar{height:10px;background:#183b2f;border-radius:20px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#b98b3e,#f0d58d);width:0}
+.section{display:none}.section.active{display:block}.small{font-size:12px;color:var(--muted)}.serialbox{font-size:27px;color:var(--gold);font-weight:900;letter-spacing:1px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.empty{text-align:center;color:var(--muted);padding:22px}
+footer{text-align:center;color:#78998a;font-size:12px;padding:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:460px){header{padding:11px 13px}.grid{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.hero{align-items:start;flex-direction:column}.row{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="ambient a1"></div><div class="ambient a2"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">H</span><span><b>HFOP <i>FCI</i></b><small>WEIGHMENT & DISPATCH</small></span></a>
-    <div class="top-actions"><span class="live"><i></i> LIVE REGISTER</span><button id="adminOpen" class="admin-link">Admin Login <span>↗</span></button></div>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <div class="hero-copy"><div class="eyebrow"><span></span> DIGITAL GODOWN OPERATIONS</div>
-        <h1>Weighment <em>&</em><br>Dispatch Register</h1>
-        <p>गाड़ी की एंट्री से लेकर वजन और डिस्पैच तक — सभी जानकारी एक ही जगह दर्ज करें।</p>
-        <div class="hero-meta"><span>✦ 14-Column Register</span><span>✦ Auto Net Weight</span><span>✦ Secure Admin Records</span></div>
-      </div>
-      <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="scale-card"><div class="scale-icon">⚖</div><div class="scale-number">14</div><div class="scale-label">REGISTER FIELDS</div><div class="scale-line"></div><div class="scale-foot"><span>HFOP FCI</span><span>EST. 2026</span></div></div><div class="art-chip chip-top">● WEIGHMENT</div><div class="art-chip chip-bottom">TRUCK IN / OUT</div></div>
-    </section>
-    <section class="stats">
-      <div><span class="stat-icon">01</span><span><b>Vehicle Details</b><small>गाड़ी और चालान जानकारी</small></span></div>
-      <div><span class="stat-icon">02</span><span><b>Weight Calculation</b><small>Gross − Tare = Net</small></span></div>
-      <div><span class="stat-icon">03</span><span><b>Digital Register</b><small>Admin के पास सुरक्षित रिकॉर्ड</small></span></div>
-    </section>
-    <section class="form-section">
-      <div class="section-heading"><div><div class="eyebrow">NEW ENTRY</div><h2>Weighment Entry</h2><p>नीचे रजिस्टर के अनुसार जानकारी भरें। जिन फ़ील्ड पर * है वे जरूरी हैं।</p></div><div class="form-badge">REGISTER <b>013</b></div></div>
-      <form id="entryForm" class="entry-card">
-        <div class="form-grid">
-          <label><span>Challan No. / Gate Pass No. *</span><input name="challan" maxlength="50" required placeholder="उदा. GP-2026-001"></label>
-          <label><span>Date *</span><input name="date" type="date" required></label>
-          <label><span>Centre / Godown *</span><input name="godown" maxlength="100" required placeholder="Godown / Centre name"></label>
-          <label><span>Name of Arhtia / Other</span><input name="arhtia" maxlength="120" placeholder="आढ़तिया / पार्टी का नाम"></label>
-          <label><span>Vehicle No. *</span><input name="vehicle" maxlength="20" required placeholder="HRxxAxxxx" autocapitalize="characters"></label>
-          <label><span>No. of Bags *</span><input name="bags" type="number" min="1" max="100000" step="1" required placeholder="उदा. 500"></label>
-          <label><span>Gross Weight (KG) *</span><input name="gross" type="number" min="0" max="1000000" step="0.001" required placeholder="गाड़ी सहित कुल वजन"></label>
-          <label><span>Tare Weight (KG) *</span><input name="tare" type="number" min="0" max="1000000" step="0.001" required placeholder="खाली गाड़ी का वजन"></label>
-          <label class="net-field"><span>Net Wt. with Bardana (KG)</span><input id="netWeight" readonly placeholder="Gross − Tare अपने आप"></label>
-          <label><span>Type of Gunny *</span><select name="gunny" required><option value="">चुनें</option><option>Jute</option><option>Plastic / HDPE / PP</option><option>Mixed</option><option>Other</option></select></label>
-          <label><span>Covered / Open *</span><select name="cover" required><option value="">चुनें</option><option>Covered</option><option>Open</option></select></label>
-          <label><span>Moisture %</span><input name="moisture" type="number" min="0" max="100" step="0.01" placeholder="उदा. 12.5"></label>
-          <label class="remarks"><span>Remarks</span><textarea name="remarks" rows="3" maxlength="500" placeholder="कोई विशेष टिप्पणी..."></textarea></label>
-        </div>
-        <div class="calculation"><span class="calc-icon">∑</span><div><small>AUTOMATIC NET WEIGHT</small><b id="netSummary">Gross weight और Tare weight भरें</b></div><span class="calc-note">KG</span></div>
-        <div class="form-bottom"><p>कृपया सबमिट करने से पहले वाहन नंबर और वजन जाँच लें।</p><button class="submit-btn" type="submit"><span>रिकॉर्ड सबमिट करें</span><b>→</b></button></div>
-        <div id="formMessage" class="message" role="status"></div>
-      </form>
-    </section>
-    <footer><span>© 2026 HFOP FCI · Independent Godown Record System</span><span>Public Entry <b>•</b> Admin Protected</span></footer>
-  </main>
-  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <div class="modal-backdrop" data-close="1"></div>
-    <section class="modal-card">
-      <button class="modal-x" id="adminClose" aria-label="Close">×</button>
-      <div class="modal-symbol">⌘</div><div class="eyebrow">RESTRICTED ACCESS</div><h2 id="adminTitle">Admin Portal</h2><p>केवल अधिकृत Admin के लिए।</p>
-      <form id="loginForm"><label>Admin Username<input name="username" autocomplete="username" required placeholder="Username"></label><label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Password"></label><button class="submit-btn full" type="submit">Secure Login <b>→</b></button></form>
-      <div id="loginMessage" class="message"></div><small class="security-note">Login Firebase Authentication से verify होगा।</small>
-    </section>
-  </div>
-  <section id="adminPanel" class="admin-panel hidden">
-    <header class="admin-head"><div><div class="eyebrow">HFOP FCI · PRIVATE</div><h2>Admin Dashboard</h2></div><button id="logoutBtn" class="admin-link">Logout ↗</button></header>
-    <div class="admin-stats"><div><small>TOTAL RECORDS</small><b id="totalCount">0</b></div><div><small>TODAY'S ENTRIES</small><b id="todayCount">0</b></div></div>
-    <div class="admin-toolbar"><input id="searchRecords" placeholder="Search vehicle / challan / godown..."><button id="exportBtn" class="submit-btn">Export CSV ↓</button><button id="printBtn" class="admin-link">Print Register</button></div>
-    <div class="table-wrap"><table id="recordsTable"><thead><tr><th>Sr.</th><th>Challan / Gate Pass</th><th>Date</th><th>Centre / Godown</th><th>Arhtia / Other</th><th>Vehicle No.</th><th>Bags</th><th>Gross KG</th><th>Tare KG</th><th>Net KG</th><th>Gunny</th><th>Covered / Open</th><th>Moisture %</th><th>Remarks</th></tr></thead><tbody id="recordsBody"><tr><td colspan="14">Login करके रिकॉर्ड देखें</td></tr></tbody></table></div>
-  </section>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="assets/app.js"></script>
+<header><div class="brand"><div class="logo">HF</div><div><b>HFOP FCI</b><small>SMART GODOWN MANAGEMENT</small></div></div><div class="status"><span id="netDot" class="dot"></span><span id="netText">Firebase कनेक्शन जाँच रहा है…</span></div></header>
+<main>
+<div class="hero"><div><h1>Godown Control Dashboard</h1><p>Vehicle Tracking · Gate Pass · FCI Bag Stock</p></div><div class="small" id="today"></div></div>
+<nav>
+<button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="vehicles">Vehicle IN / OUT</button><button class="tab" data-tab="gatepass">Gate Pass</button><button class="tab" data-tab="stock">FCI Stock</button><button class="tab" data-tab="history">Complete History</button><button class="tab" data-tab="settings">Settings</button>
+</nav>
+<section id="dashboard" class="section active">
+<div class="grid">
+<div class="stat"><small>अभी Godown में गाड़ियाँ</small><strong class="green" id="insideCount">0</strong></div>
+<div class="stat"><small>आज के Vehicle Trips</small><strong id="todayTrips">0</strong></div>
+<div class="stat"><small>आज OUT Gate Pass</small><strong id="todayPasses">0</strong></div>
+<div class="stat"><small>FCI के बाकी गट्टे</small><strong class="gold" id="remainingTop">0</strong></div>
+</div>
+<div class="layout"><div class="card"><h2>अभी Godown में मौजूद गाड़ियाँ</h2><div id="insideTable" class="empty">अभी कोई गाड़ी अंदर नहीं है।</div></div><div class="card"><h2>FCI Bag Stock Summary</h2><div class="small">कुल मांग</div><div class="serialbox" id="demandTop">0</div><div class="bar"><span id="stockBar"></span></div><div class="row"><div><div class="small">दिए जा चुके</div><b id="suppliedTop">0</b></div><div><div class="small">बाकी देने हैं</div><b class="green" id="remainingSide">0</b></div></div><div class="notice">स्टॉक केवल Gate Pass को OUT करने पर घटेगा। Pending या रद्द Pass से कटौती नहीं होगी।</div></div></div>
+</section>
+<section id="vehicles" class="section">
+<div class="layout"><div class="card"><h2>गाड़ी की IN एंट्री</h2><p class="hint">केवल गाड़ी नंबर और Bags जरूरी हैं। हर IN पर नया Trip ID बनेगा।</p><label>Vehicle Number *</label><input id="inVehicle" placeholder="जैसे HR 25 AB 1234" maxlength="20"><label>गाड़ी में Bags *</label><input id="inBags" type="number" min="1" step="1" placeholder="जैसे 660"><div class="actions"><button id="vehicleIn" class="full">+ गाड़ी IN करें</button></div></div>
+<div class="card"><h2>गाड़ी OUT करें</h2><p class="hint">पहले उस Trip का Gate Pass बनाएं, फिर उसी Pass से OUT करें।</p><label>अंदर मौजूद गाड़ी चुनें</label><select id="outTrip"><option value="">गाड़ी चुनें</option></select><div id="selectedTripInfo" class="notice">गाड़ी चुनने पर उसकी जानकारी दिखेगी।</div><div class="actions"><button id="refreshVehicles" class="secondary">Refresh List</button></div></div></div>
+<div class="card" style="margin-top:14px"><h2>Live Vehicle Register</h2><div id="vehicleTable" class="empty">रिकॉर्ड लोड हो रहे हैं…</div></div>
+</section>
+<section id="gatepass" class="section">
+<div class="layout"><div class="card"><h2>नया Gate Pass बनाएं</h2><p class="hint">हर Pass का नया Serial Number होगा। एक ही Trip पर एक Gate Pass बनाया जाएगा।</p><label>अंदर मौजूद गाड़ी / Trip *</label><select id="gpTrip"><option value="">गाड़ी चुनें</option></select><label>Gate Pass Bags *</label><input id="gpBags" type="number" min="1" step="1" placeholder="जैसे 660"><div class="notice">Gate Pass बनाते समय Serial Number सुरक्षित रूप से जारी होगा। स्टॉक अभी नहीं घटेगा। OUT होने पर ही कटेगा।</div><button id="createPass" class="full">Gate Pass जारी करें</button></div>
+<div class="card"><h2>अगला Gate Pass Serial</h2><div class="serialbox" id="nextSerial">सेट नहीं है</div><p class="small">यह नंबर Settings में एक बार सेट होगा और फिर अपने आप बढ़ेगा।</p><div class="notice warn">अगर पुराना रजिस्टर उपलब्ध हो तो पहले आखिरी जारी नंबर की पुष्टि करें। 70761 केवल आपका अनुमान है।</div></div></div>
+<div class="card" style="margin-top:14px"><h2>Pending Gate Pass</h2><div id="pendingPassTable" class="empty">कोई Pending Gate Pass नहीं।</div></div>
+</section>
+<section id="stock" class="section">
+<div class="layout"><div class="card"><h2>FCI Demand / Stock</h2><div class="small">कुल मांगे गए गट्टे</div><div class="serialbox" id="demandValue">0</div><div class="row"><div><div class="small">दिए गए</div><b id="suppliedValue">0</b></div><div><div class="small">बाकी</div><b class="green" id="remainingValue">0</b></div></div><div class="bar"><span id="stockBar2"></span></div><div class="small">यह हिसाब केवल OUT हुए Gate Pass से बनेगा।</div></div>
+<div class="card"><h2>नई FCI Demand सेट करें</h2><label>कुल मांगे गए गट्टे *</label><input id="demandInput" type="number" min="0" step="1" placeholder="जैसे 45000"><div class="notice warn">नई Demand सेट करने से पहले पुराने आंकड़ों की जाँच करें। यह मौजूदा demand/remaining को नई संख्या से सेट करेगा; पुराने Gate Pass रिकॉर्ड delete नहीं होंगे।</div><button id="saveDemand" class="full">Demand Save करें</button></div></div>
+</section>
+<section id="history" class="section"><div class="card"><h2>Complete Gate Pass History</h2><div class="row"><input id="historySearch" placeholder="गाड़ी नंबर या Serial Search करें"><select id="historyFilter"><option value="all">सभी रिकॉर्ड</option><option value="OUT">केवल OUT</option><option value="PENDING">केवल Pending</option></select></div><div class="actions"><button id="exportCsv" class="secondary">CSV / Excel Backup डाउनलोड</button><button id="reloadData" class="secondary">Refresh Records</button></div><div id="historyTable" class="empty">रिकॉर्ड लोड हो रहे हैं…</div></div></section>
+<section id="settings" class="section">
+<div class="layout"><div class="card"><h2>One-time Serial Number Setup</h2><p class="hint">यहाँ अगला जारी होने वाला नंबर डालें। उदाहरण: यदि अगला नंबर 70762 होना चाहिए तो 70762 डालें।</p><label>अगला Gate Pass Serial Number *</label><input id="serialInput" type="number" min="1" step="1" placeholder="उदाहरण: 70761"><div class="notice warn">पहले पुराने Gate Pass रजिस्टर से आखिरी नंबर जाँचें। यदि आखिरी जारी नंबर 70760 था, तभी 70761 डालें।</div><button id="saveSerial" class="full">Serial Number Save करें</button><div class="small" style="margin-top:10px">एक बार सेट होने के बाद अगला नंबर अपने आप बढ़ेगा। जारी हो चुका नंबर वापस नहीं आएगा।</div></div>
+<div class="card"><h2>System Status & Backup</h2><p class="small">यह वेबसाइट Firebase Firestore पर रिकॉर्ड रखती है। इस पेज में कोई Login स्क्रीन नहीं है।</p><div class="notice" id="firebaseStatus">Firebase setup बाकी है।</div><button id="backupJson" class="secondary full">पूरा JSON Backup डाउनलोड</button><p class="small">Backup नियमित रूप से डाउनलोड करके सुरक्षित रखें। कोई भी महत्वपूर्ण correction करने से पहले backup लें।</p></div></div>
+</section>
+</main><footer>HFOP FCI · Smart Godown Management · Online Register</footer>
+
+<!-- Firebase compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyD4vn2eVyXA56-6oPCyUagZytU4_FL1dQ8",
+  authDomain: "hfop-fci.firebaseapp.com",
+  databaseURL: "https://hfop-fci-default-rtdb.firebaseio.com",
+  projectId: "hfop-fci",
+  storageBucket: "hfop-fci.firebasestorage.app",
+  messagingSenderId: "460449844586",
+  appId: "1:460449844586:web:cf859762bd5bd48e9de913"
+};
+const $ = id => document.getElementById(id);
+const state = {db:null, user:null, trips:[], passes:[], settings:{}, stock:{demand:0,supplied:0,remaining:0}, ready:false};
+const nowIso=()=>new Date().toISOString();
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const fmt=n=>Number(n||0).toLocaleString('en-IN');
+const normVehicle=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,' ');
+function notify(msg){alert(msg)}
+function setStatus(ok,msg){$('netDot').className='dot'+(ok?' ok':'');$('netText').textContent=msg;$('firebaseStatus').textContent=msg}
+function serialText(n){return String(n).padStart(5,'0')}
+function showTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('today').textContent=new Date().toLocaleString('hi-IN',{dateStyle:'full',timeStyle:'short'});
+function ensureFirebase(){
+  if(!firebaseConfig.apiKey.startsWith('AIza') || firebaseConfig.projectId==='PASTE_PROJECT_ID') {setStatus(false,'Firebase Config भरना बाकी है');return}
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    state.db=firebase.firestore();
+    firebase.auth().signInAnonymously().then(cred=>{state.user=cred.user;state.ready=true;setStatus(true,'Online · Anonymous connection active');subscribeData()})
+    .catch(e=>{setStatus(false,'Anonymous Auth error: '+e.message);console.error(e)});
+  }catch(e){setStatus(false,'Firebase error: '+e.message);console.error(e)}
+}
+function subscribeData(){
+ const db=state.db;
+ db.collection('hfop_fci_trips').onSnapshot(s=>{state.trips=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>setStatus(false,'Trips read error: '+e.message));
+ db.collection('hfop_fci_gatepasses').onSnapshot(s=>{state.passes=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>setStatus(false,'Gate Pass read error: '+e.message));
+ db.collection('hfop_fci_settings').doc('main').onSnapshot(d=>{state.settings=d.exists?d.data():{};renderAll()},e=>setStatus(false,'Settings read error: '+e.message));
+ db.collection('hfop_fci_stock').doc('main').onSnapshot(d=>{state.stock=d.exists?d.data():{demand:0,supplied:0,remaining:0};renderAll()},e=>setStatus(false,'Stock read error: '+e.message));
+}
+function insideTrips(){return state.trips.filter(t=>t.status==='IN')}
+function renderAll(){
+ $('insideCount').textContent=insideTrips().length;
+ const today= todayKey();
+ $('todayTrips').textContent=state.trips.filter(t=>(t.inDate||'').slice(0,10)===today).length;
+ $('todayPasses').textContent=state.passes.filter(p=>p.status==='OUT'&&(p.outDate||'').slice(0,10)===today).length;
+ const st=state.stock||{};['remainingTop','remainingSide','remainingValue'].forEach(id=>$(id).textContent=fmt(st.remaining));
+ ['demandTop','demandValue'].forEach(id=>$(id).textContent=fmt(st.demand));
+ ['suppliedTop','suppliedValue'].forEach(id=>$(id).textContent=fmt(st.supplied));
+ const pct=st.demand?Math.min(100,(st.supplied/st.demand)*100):0;$('stockBar').style.width=pct+'%';$('stockBar2').style.width=pct+'%';
+ const next=state.settings.nextSerial;$('nextSerial').textContent=next?serialText(next):'सेट नहीं है';
+ renderSelects();renderInside();renderVehicles();renderPending();renderHistory();
+}
+function renderSelects(){
+ const opts=insideTrips().map(t=>`<option value="${t.id}">${esc(t.vehicle)} · ${esc(t.tripCode||t.id.slice(0,7))} · IN ${esc(new Date(t.inDate).toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'}))}</option>`).join('');
+ ['outTrip','gpTrip'].forEach(id=>$(id).innerHTML='<option value="">गाड़ी चुनें</option>'+opts);
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderInside(){
+ const a=insideTrips();$('insideTable').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>गाड़ी</th><th>IN समय</th><th>IN Bags</th><th>Trip</th></tr></thead><tbody>${a.map(t=>`<tr><td><b>${esc(t.vehicle)}</b></td><td>${esc(new Date(t.inDate).toLocaleString('hi-IN'))}</td><td>${fmt(t.inBags)}</td><td>${esc(t.tripCode||'')}</td></tr>`).join('')}</tbody></table></div>`:'अभी कोई गाड़ी अंदर नहीं है।';
+}
+function renderVehicles(){
+ const a=[...state.trips].sort((x,y)=>(y.inDate||'').localeCompare(x.inDate||''));
+ $('vehicleTable').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>गाड़ी नंबर</th><th>Trip ID</th><th>IN समय</th><th>OUT समय</th><th>IN Bags</th><th>Status</th></tr></thead><tbody>${a.map(t=>`<tr><td><b>${esc(t.vehicle)}</b></td><td>${esc(t.tripCode||t.id.slice(0,8))}</td><td>${esc(new Date(t.inDate).toLocaleString('hi-IN'))}</td><td>${t.outDate?esc(new Date(t.outDate).toLocaleString('hi-IN')):'—'}</td><td>${fmt(t.inBags)}</td><td><span class="pill ${t.status==='IN'?'in':'out'}">${t.status==='IN'?'GODOWN IN':'OUT'}</span></td></tr>`).join('')}</tbody></table></div>`:'कोई Vehicle Record नहीं।';
+}
+function renderPending(){
+ const a=state.passes.filter(p=>p.status==='PENDING').sort((x,y)=>x.createdAt.localeCompare(y.createdAt));
+ $('pendingPassTable').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>Serial</th><th>Vehicle</th><th>Bags</th><th>Action</th></tr></thead><tbody>${a.map(p=>`<tr><td><b>${esc(p.serialText)}</b></td><td>${esc(p.vehicle)}</td><td>${fmt(p.bags)}</td><td><button onclick="markPassOut('${p.id}')">OUT + Stock Update</button></td></tr>`).join('')}</tbody></table></div>`:'कोई Pending Gate Pass नहीं।';
+}
+function renderHistory(){
+ const q=($('historySearch')?.value||'').toUpperCase(),f=$('historyFilter')?.value||'all';
+ const a=[...state.passes].filter(p=>(f==='all'||p.status===f)&&(!q||p.vehicle.includes(q)||String(p.serial).includes(q))).sort((x,y)=>(y.createdAt||'').localeCompare(x.createdAt||''));
+ $('historyTable').innerHTML=a.length?`<div class="tablewrap"><table><thead><tr><th>Serial</th><th>Vehicle</th><th>Trip</th><th>Bags</th><th>Created</th><th>OUT</th><th>Status</th></tr></thead><tbody>${a.map(p=>`<tr><td><b>${esc(p.serialText)}</b></td><td>${esc(p.vehicle)}</td><td>${esc(p.tripCode)}</td><td>${fmt(p.bags)}</td><td>${esc(new Date(p.createdAt).toLocaleString('hi-IN'))}</td><td>${p.outDate?esc(new Date(p.outDate).toLocaleString('hi-IN')):'—'}</td><td><span class="pill ${p.status==='OUT'?'out':'pending'}">${p.status}</span></td></tr>`).join('')}</tbody></table></div>`:'कोई Gate Pass रिकॉर्ड नहीं मिला।';
+}
+$('historySearch').addEventListener('input',renderHistory);$('historyFilter').addEventListener('change',renderHistory);
+$('outTrip').addEventListener('change',()=>{const t=state.trips.find(x=>x.id===$('outTrip').value);$('selectedTripInfo').textContent=t?`${t.vehicle} · Trip ${t.tripCode} · IN Bags ${fmt(t.inBags)}`:'गाड़ी चुनने पर उसकी जानकारी दिखेगी।'});
+$('vehicleIn').onclick=async()=>{
+ if(!state.ready)return notify('Firebase कनेक्ट नहीं है।');
+ const vehicle=normVehicle($('inVehicle').value),bags=Number($('inBags').value);
+ if(!vehicle||!Number.isSafeInteger(bags)||bags<=0)return notify('सही Vehicle Number और Bags भरें।');
+ const id=state.db.collection('hfop_fci_trips').doc().id,code='TR-'+Date.now().toString().slice(-8),stamp=nowIso();
+ try{await state.db.collection('hfop_fci_trips').doc(id).set({vehicle,inBags:bags,status:'IN',tripCode:code,inDate:stamp,createdBy:state.user.uid});$('inVehicle').value='';$('inBags').value='';notify('गाड़ी IN दर्ज हो गई। Trip: '+code)}catch(e){notify('IN सेव नहीं हुआ: '+e.message)}
+};
+$('createPass').onclick=async()=>{
+ if(!state.ready)return notify('Firebase कनेक्ट नहीं है।');
+ const tripId=$('gpTrip').value,bags=Number($('gpBags').value),trip=state.trips.find(t=>t.id===tripId);
+ if(!trip||trip.status!=='IN')return notify('पहले अंदर मौजूद गाड़ी चुनें।');
+ if(!Number.isSafeInteger(bags)||bags<=0)return notify('Bags की सही संख्या भरें।');
+ if(state.passes.some(p=>p.tripId===tripId))return notify('इस Trip का Gate Pass पहले ही बन चुका है।');
+ const passRef=state.db.collection('hfop_fci_gatepasses').doc(),counterRef=state.db.collection('hfop_fci_settings').doc('main'),stamp=nowIso();let issuedSerial=null;
+ try{
+  await state.db.runTransaction(async tx=>{
+   const tripRef=state.db.collection('hfop_fci_trips').doc(tripId);
+   const [c,p,t]=await Promise.all([tx.get(counterRef),tx.get(passRef),tx.get(tripRef)]);
+   if(p.exists)throw new Error('यह Gate Pass पहले से मौजूद है।');
+   if(!t.exists||t.data().status!=='IN')throw new Error('यह Trip अब Godown में IN नहीं है।');
+   if(t.data().gatePassId)throw new Error('इस Trip का Gate Pass पहले ही बन चुका है।');
+   if(!c.exists||!Number.isSafeInteger(c.data().nextSerial))throw new Error('पहले Settings में अगला Serial Number सेट करें।');
+   const serial=c.data().nextSerial;issuedSerial=serial;
+   tx.set(passRef,{serial,serialText:serialText(serial),vehicle:trip.vehicle,tripId,tripCode:trip.tripCode,bags,status:'PENDING',createdAt:stamp,createdBy:state.user.uid});
+   tx.update(counterRef,{nextSerial:serial+1,updatedAt:stamp});
+   tx.update(tripRef,{gatePassId:passRef.id,gatePassSerial:serial});
+  });
+  $('gpBags').value='';notify('Gate Pass '+serialText(issuedSerial)+' जारी हो गया। अब OUT करें।');
+ }catch(e){notify('Gate Pass नहीं बना: '+e.message)}
+};
+window.markPassOut=async passId=>{
+ if(!state.ready)return notify('Firebase कनेक्ट नहीं है।');
+ const passRef=state.db.collection('hfop_fci_gatepasses').doc(passId),stockRef=state.db.collection('hfop_fci_stock').doc('main');
+ try{
+  await state.db.runTransaction(async tx=>{
+   const [p,s]=await Promise.all([tx.get(passRef),tx.get(stockRef)]);
+   if(!p.exists)throw new Error('Gate Pass नहीं मिला।');
+   const pass=p.data();if(pass.status==='OUT')return;
+   if(pass.status!=='PENDING')throw new Error('Gate Pass की स्थिति सही नहीं है।');
+   if(!s.exists)throw new Error('पहले FCI Demand सेट करें।');
+   const stock=s.data(),remaining=Number(stock.remaining??stock.demand??0);
+   if(pass.bags>remaining)throw new Error('बाकी स्टॉक से अधिक Bags हैं। बाकी: '+remaining);
+   const stamp=nowIso(),tripRef=state.db.collection('hfop_fci_trips').doc(pass.tripId),tripSnap=await tx.get(tripRef);
+   if(!tripSnap.exists||tripSnap.data().status!=='IN')throw new Error('यह गाड़ी पहले ही OUT हो चुकी है या Trip उपलब्ध नहीं है।');
+   tx.update(passRef,{status:'OUT',outDate:stamp,outBy:state.user.uid,stockDeducted:true});
+   tx.update(stockRef,{supplied:Number(stock.supplied||0)+pass.bags,remaining:remaining-pass.bags,updatedAt:stamp});
+   tx.update(tripRef,{status:'OUT',outDate:stamp,outPassId:passId});
+  });
+  notify('OUT सफल। Gate Pass की Bags स्टॉक से केवल एक बार घटाई गईं।');
+ }catch(e){notify('OUT नहीं हुआ: '+e.message)}
+};
+$('saveSerial').onclick=async()=>{
+ const n=Number($('serialInput').value);if(!state.ready)return notify('Firebase कनेक्ट नहीं है।');
+ if(!Number.isSafeInteger(n)||n<1)return notify('सही अगला Serial Number डालें।');
+ const ref=state.db.collection('hfop_fci_settings').doc('main');
+ try{await state.db.runTransaction(async tx=>{const d=await tx.get(ref);if(d.exists&&Number.isSafeInteger(d.data().nextSerial)&&n<d.data().nextSerial)throw new Error('पहले जारी नंबर से कम Serial सेट नहीं कर सकते।');tx.set(ref,{nextSerial:n,updatedAt:nowIso(),serialInitialized:true},{merge:true})});$('serialInput').value='';notify('अगला Serial Number सेट हो गया: '+serialText(n))}catch(e){notify(e.message)}
+};
+$('saveDemand').onclick=async()=>{
+ const n=Number($('demandInput').value);if(!state.ready)return notify('Firebase कनेक्ट नहीं है।');
+ if(!Number.isSafeInteger(n)||n<0)return notify('सही Demand डालें।');
+ const ref=state.db.collection('hfop_fci_stock').doc('main');
+ try{await state.db.runTransaction(async tx=>{const d=await tx.get(ref),old=d.exists?d.data():{};const supplied=Number(old.supplied||0);if(n<supplied)throw new Error('Demand पहले दिए गए Bags से कम नहीं हो सकती।');tx.set(ref,{demand:n,supplied,remaining:n-supplied,updatedAt:nowIso()})});$('demandInput').value='';notify('FCI Demand सेव हो गई।')}catch(e){notify(e.message)}
+};
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('exportCsv').onclick=()=>{const rows=[['Serial','Vehicle','Trip','Bags','Status','Created','OUT'],...state.passes.map(p=>[p.serialText,p.vehicle,p.tripCode,p.bags,p.status,p.createdAt,p.outDate||''])];download('HFOP_FCI_GatePass_History.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
+$('backupJson').onclick=()=>download('HFOP_FCI_Backup_'+todayKey()+'.json',JSON.stringify({exportedAt:nowIso(),trips:state.trips,gatepasses:state.passes,settings:state.settings,stock:state.stock},null,2),'application/json');
+$('reloadData').onclick=()=>renderAll();$('refreshVehicles').onclick=()=>renderAll();
+ensureFirebase();
+</script>
 </body></html>
